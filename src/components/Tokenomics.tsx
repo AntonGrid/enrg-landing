@@ -147,7 +147,7 @@ export default function Tokenomics() {
                 ))}
               </div>
               <p className="mt-6 font-mono text-[10px] leading-relaxed uppercase tracking-wider text-slate-600">
-                15% protocol fee → Buyback · Staking · DAO · Emergency
+                15% protocol fee → Supply retirement · Staking · DAO · Emergency
               </p>
             </HoloCard>
           </motion.div>

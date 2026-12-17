@@ -5,6 +5,7 @@ const TERMS = [
   "SRC",
   "1 SRC = 1 MWH",
   "PROOF OF PRODUCTION",
+  "PROOF OF INTELLIGENCE (PoI)",
   "PWA",
   "RUST",
   "TYPESCRIPT",

@@ -92,7 +92,7 @@ export default function AIOracle() {
     <section id="ai" className="relative scroll-mt-20 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          kicker="// Sovereign AI · signals, not decisions"
+          kicker="// Sovereign AI · Proof-of-Intelligence (PoI) · signals, not decisions"
           title="AI Oracle"
           accent="Neural Core"
         />
@@ -240,7 +240,7 @@ export default function AIOracle() {
 
         {/* Signature strip */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600">
-          <span>signed {result ? "attestation" : "…"}</span>
+          <span>PoI · signed {result ? "attestation" : "…"}</span>
           <span className="text-cyber/80">
             ed25519 · {shortKey(result?.attestation.public_key ?? "")}
           </span>

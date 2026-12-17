@@ -111,11 +111,11 @@
         <ul class="docs-list">
           <li>Verifying oracle Ed25519 signatures via <code>solana_instructions_sysvar::get_instruction_relative</code></li>
           <li>Minting SRC tokens via CPI to SPL Token program</li>
-          <li>Managing the Energy Vault (buyback, staking, DAO, emergency funds)</li>
+          <li>Managing the Energy Vault (protocol supply retirement, staking, DAO, emergency funds)</li>
           <li>Device lifecycle management (8 states per ADR-0005)</li>
           <li>Enforcing mint constraints (max supply, nonce, timestamp, power limits)</li>
           <li>Staking, unstaking, and reward distribution</li>
-          <li>Founder vesting and buyback & burn</li>
+          <li>Founder vesting and protocol supply retirement</li>
         </ul>
         <div class="docs-code">
           <span class="docs-code__label">Program ID (devnet)</span>
@@ -190,9 +190,9 @@
               <td>Claim staking rewards</td>
             </tr>
             <tr>
-              <td><code>buyback_and_burn</code></td>
+              <td><code>buyback_and_burn</code> (legacy ABI name)</td>
               <td>enrg-mvp</td>
-              <td>Burn tokens from the buyback fund</td>
+              <td>Retire SRC held by the protocol-owned reserve (never a market purchase)</td>
             </tr>
             <tr>
               <td><code>register_device</code></td>
@@ -277,7 +277,7 @@
 }</code></pre>
 
         <h3>Fund PDAs (enrg-mvp)</h3>
-        <pre class="docs-pre"><code>seeds: ["buyback" | "staking" | "dao" | "emergency", vault_pubkey]
+        <pre class="docs-pre"><code>seeds: ["fund-buyback" (legacy) | "fund-staking" | "fund-dao" | "fund-emergency", vault_pubkey]
 
 {
   vault:          Pubkey,
@@ -423,9 +423,9 @@ ACTIVE         ← activate_device()
           <li>Absence of anomalies in the generation profile</li>
         </ul>
         <p>
-          High ERS provides advantages in pool reward distribution and access to
-          premium ENRG Market features. Sudden spikes, night-time generation, and
-          profile anomalies trigger automatic quarantine.
+          High ERS provides advantages in pool reward distribution and priority
+          access to verified-producer programs. Sudden spikes, night-time
+          generation, and profile anomalies trigger automatic quarantine.
         </p>
       </section>
 
@@ -465,7 +465,7 @@ ACTIVE         ← activate_device()
 
         <h3>Fee Distribution (15% of Every Mint)</h3>
         <ul class="docs-list">
-          <li><strong>20% Buyback & Burn</strong> — constant deflationary pressure via <code>buyback_and_burn</code> instruction</li>
+          <li><strong>20% Protocol supply retirement</strong> — SRC retired from the protocol-owned reserve (never a market purchase)</li>
           <li><strong>40% Staking Rewards</strong> — distributed to SRC stakers proportionally to their share</li>
           <li><strong>30% DAO Reserve</strong> — governed by token holder voting</li>
           <li><strong>10% Emergency Fund</strong> — protocol insurance for unforeseen events</li>
@@ -497,10 +497,10 @@ producer_share = total_mint * 85 / 100
 fee            = total_mint * 15 / 100
 
 // Fee distribution:
-buyback   = fee * 20 / 100
-staking   = fee * 40 / 100
-dao       = fee * 30 / 100
-emergency = fee * 10 / 100</code></pre>
+retirement = fee * 20 / 100   // protocol-owned supply retirement
+staking    = fee * 40 / 100
+dao        = fee * 30 / 100
+emergency  = fee * 10 / 100</code></pre>
       </section>
 
     </main>
