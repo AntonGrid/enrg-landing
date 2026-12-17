@@ -83,7 +83,7 @@ function demoAttestation(): AIAttestation {
 
   const market: AISignal[] = [
     { kind: "market_forecast", domain: "market", ts: "", source: "demo", value: 0.126, interval_low: 0.115, interval_high: 0.137, unit: "usd_per_kwh", meta: { market_source: "dayahead" } },
-    { kind: "market_forecast", domain: "market", ts: "", source: "demo", value: 0.106, interval_low: 0.096, interval_high: 0.116, unit: "usd_per_kwh", meta: { market_source: "p2p" } },
+    { kind: "market_forecast", domain: "market", ts: "", source: "demo", value: 0.106, interval_low: 0.096, interval_high: 0.116, unit: "usd_per_kwh", meta: { market_source: "intraday" } },
     { kind: "market_forecast", domain: "market", ts: "", source: "demo", value: 0.095, interval_low: 0.083, interval_high: 0.107, unit: "usd_per_kwh", meta: { market_source: "spot" } },
   ];
 

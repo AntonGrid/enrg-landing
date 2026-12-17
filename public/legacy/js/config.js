@@ -30,7 +30,7 @@ export const CONFIG = {
   protocolFee: 0.15, // 15%
   producerShare: 0.85, // 85%
   feeDistribution: {
-    buyback: 0.20,   // 20% of fee
+    retirement: 0.20, // 20% of fee — protocol-owned supply retirement
     staking: 0.40,   // 40% of fee
     dao: 0.30,       // 30% of fee
     emergency: 0.10, // 10% of fee

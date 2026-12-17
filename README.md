@@ -4,6 +4,12 @@ Futuristic landing portal for the **Axis/ENRG** ecosystem: dark theme, neon,
 holograms, and particles. The main goal of the landing is to guide users to the
 **Axis Connect** PWA ("Connect Device") and display live ecosystem statistics.
 
+The landing describes the energy-only protocol honestly: **PoP** (Proof of
+Production — a signed meter reading verified by oracles and minted on-chain)
+and **PoI** (Proof of Intelligence — signed AI attestations that propose signals,
+while the Policy Engine decides). Demo values are explicitly labelled `DEMO`;
+no financial or investment features are presented.
+
 ## Ecosystem
 
 enrg-landing is **Layer 4** of the Axis ecosystem — the public interface that

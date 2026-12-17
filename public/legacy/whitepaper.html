@@ -90,8 +90,9 @@
             cycles, and high administrative overhead.
           </li>
           <li>
-            <strong>Fragmented markets.</strong> Energy producers in different regions
-            cannot access unified, liquid markets for their certificates. Small producers
+            <strong>Fragmented verification.</strong> Energy producers in different
+            regions cannot give registries, banks and auditors a unified,
+            independently re-checkable record of their generation. Small producers
             are effectively excluded.
           </li>
           <li>
@@ -173,14 +174,14 @@
             <tr><td>Max Supply</td><td>1,000,000,000 SRC (fixed cap)</td></tr>
             <tr><td>Peg</td><td>1 SRC = 1 MWh verified energy</td></tr>
             <tr><td>Transferable</td><td>Yes</td></tr>
-            <tr><td>Burnable</td><td>Yes (buyback & burn mechanism)</td></tr>
+            <tr><td>Burnable</td><td>Yes (protocol-owned supply retirement)</td></tr>
           </tbody>
         </table>
 
         <h3>Protocol Fee Distribution</h3>
         <p>15% of each mint is distributed as follows:</p>
         <ul class="docs-list">
-          <li><strong>20% Buyback & Burn</strong> — creates constant deflationary pressure</li>
+          <li><strong>20% Protocol supply retirement</strong> — SRC retired from the protocol-owned reserve (never a market purchase)</li>
           <li><strong>40% Staking Rewards</strong> — distributed to SRC stakers proportionally</li>
           <li><strong>30% DAO Reserve</strong> — governed by token holder voting</li>
           <li><strong>10% Emergency Fund</strong> — protocol insurance</li>
@@ -221,7 +222,7 @@
         <ul class="docs-list">
           <li>Verifying oracle Ed25519 signatures via <code>solana_instructions_sysvar</code></li>
           <li>Minting SRC tokens via CPI to SPL Token program</li>
-          <li>Managing the Energy Vault (buyback, staking, DAO, emergency funds)</li>
+          <li>Managing the Energy Vault (protocol supply retirement, staking, DAO, emergency funds)</li>
           <li>Device lifecycle management (8 states per ADR-0005)</li>
           <li>Enforcing mint constraints (max supply, nonce, timestamp, power limits)</li>
         </ul>
@@ -347,7 +348,7 @@
           <div class="roadmap-item">
             <span class="roadmap-item__phase">2028+</span>
             <strong>Global Standard — Expansion</strong>
-            <p>Independent Audit, Multi-chain Support, Carbon Credits, Energy Marketplace, Full DAO Governance.</p>
+            <p>Independent Audit, registry and audit integrations, 1C/logistics export, PoI attestation, Full DAO Governance.</p>
           </div>
         </div>
       </section>
